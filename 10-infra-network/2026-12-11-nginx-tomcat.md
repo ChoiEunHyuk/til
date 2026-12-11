@@ -44,15 +44,6 @@
 - 외부망 nginx가 내부망 Tomcat으로 요청을 넘기는 구조로 운영 서버를 직접 배포해 왔고, 오늘 실습으로 그 구조에서 정적/동적 분기와 502 원인을 직접 재현해 확인했다.
 - LLM 서빙도 같은 구조: nginx(또는 쿠버네티스 Ingress) 뒤에 FastAPI·vLLM을 두고, 스트리밍 응답이면 proxy_buffering off 같은 설정을 추가로 다룬다. -->
 
-## 면접 답변 (30초 버전)
-
-> 웹서버는 정적 파일 응답과 요청 전달에, WAS는 비즈니스 로직 실행에 특화돼 있어서 나눕니다. 정적 요청을 웹서버에서 끝내 WAS 자원을 아끼고, WAS는 내부망에 두고 웹서버만 외부에 노출해 보안 경계를 만들고, 웹서버에서 로드밸런싱과 HTTPS를 한 곳에서 관리할 수 있습니다. 실제로 외부망·내부망으로 나뉜 운영 서버에 직접 배포해 왔고, Docker로 nginx와 Tomcat을 분리 구성해 502가 나는 상황과 X-Forwarded-For가 필요한 이유를 직접 재현해 봤습니다.
-
-꼬리질문 대비:
-- 502와 504 차이는? → 연결 자체 실패/거절 vs 기다리다 시간 초과
-- 사용자 IP가 로그에 전부 같은 IP로 찍히면? → 프록시 IP가 찍히는 것. `X-Forwarded-For` 전달 + WAS에서 그 헤더를 읽도록(Tomcat `RemoteIpValve`) 설정
-- 쿠버네티스에서는 이 역할을 누가 하나? → Ingress Controller(대개 nginx 기반)가 같은 일을 함
-
 ## 참고 자료
 
 - nginx 공식 문서: [ngx_http_proxy_module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html)
