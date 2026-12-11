@@ -1,0 +1,19 @@
+# nginx(웹서버) + Tomcat(WAS) 분리 실습
+# 실행: docker compose up -d   /  로그: docker compose logs -f   /  종료: docker compose down
+services:
+  tomcat:
+    image: tomcat:10.1
+    volumes:
+      - ./webapp:/usr/local/tomcat/webapps/ROOT:ro   # index.jsp 하나짜리 동적 앱
+    # ports를 열지 않는다 → 내 PC에서 Tomcat에 직접 못 붙고 nginx를 통해서만 접근
+    # (외부망 nginx / 내부망 WAS 구조를 흉내 낸 것)
+
+  nginx:
+    image: nginx:1.27
+    ports:
+      - "8080:80"          # 내 PC 8080 → nginx 컨테이너 80
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./static:/usr/share/nginx/html/static:ro
+    depends_on:
+      - tomcat
