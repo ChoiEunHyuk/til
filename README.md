@@ -16,6 +16,7 @@
 | 07 | [Agent](./07-agent) | tool use, LangGraph, MCP | 0 | ⬜ 예정 |
 | 08 | [Serving](./08-serving) | FastAPI, Docker, k8s, vLLM | 0 | ⬜ 예정 |
 | 09 | [GeoAI](./09-geoai) | 공간정보·탄소·디지털트윈 × LLM | 0 | ⬜ 예정 |
+| 10 | [Infra·Network](./10-infra-network) | 웹서버·WAS, 프록시, IP·NAT, DNS, TLS, VPN | 1 | 🟨 진행중 |
 | 99 | [기타](./99-etc) | git, linux 등 | 0 | - |
 
 상태: ⬜ 예정 · 🟨 진행중 · ✅ 완료
@@ -25,7 +26,7 @@
 <!-- 최신 10개만 유지 (최신이 위) -->
 | 날짜 | 카테고리 | 제목 | 실습 |
 |---|---|---|---|
-| - | - | 첫 TIL을 기다리는 중 | - |
+| 2026-12-11 | 10-infra-network | [웹서버(nginx)와 WAS(Tomcat)는 왜 나눠서 쓸까?](./10-infra-network/2026-12-11-nginx-tomcat.md) | [lab](./labs/10-infra-network/2026-12-11-nginx-tomcat) |
 
 ## 블로그
 
